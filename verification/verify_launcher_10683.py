@@ -36,7 +36,7 @@ try:
         'browser_lite selects its Vitest project (debug=true)',
         'preserves backend and persistence options for browser Lite',
     }
-    failed = set(re.findall(r'^not ok \d+ - (.+)$', baseline.stdout, re.M))
+    failed = set(re.findall(r'^not ok [0-9]+ - (.+)$', baseline.stdout, re.M))
     assert failed == expected, failed
     RESULTS['baseline_exact_failure_names'] = sorted(failed)
     RESULTS['baseline_expected_regression'] = True
