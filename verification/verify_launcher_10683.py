@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify the real launcher command contract and launch actual Vitest projects."""
 import json
+import re
 from pathlib import Path
 import subprocess
 
@@ -28,6 +29,16 @@ try:
     baseline = run('baseline-launcher', ['node', '--test', '--test-reporter=tap', 'scripts/run-tests.test.cjs'])
     assert baseline.returncode == 1
     assert '# pass 5' in baseline.stdout and '# fail 5' in baseline.stdout
+    expected = {
+        'browser selects its Vitest project (debug=false)',
+        'browser selects its Vitest project (debug=true)',
+        'browser_lite selects its Vitest project (debug=false)',
+        'browser_lite selects its Vitest project (debug=true)',
+        'preserves backend and persistence options for browser Lite',
+    }
+    failed = set(re.findall(r'^not ok \d+ - (.+)$', baseline.stdout, re.M))
+    assert failed == expected, failed
+    RESULTS['baseline_exact_failure_names'] = sorted(failed)
     RESULTS['baseline_expected_regression'] = True
 finally:
     JS.write_bytes(patched)

@@ -32,7 +32,7 @@ jobs:
         run: |
           yarn format
           git diff --exit-code -- packages config
-          yarn prettier --ignore-path /dev/null --check packages/firestore/scripts/run-tests.ts packages/firestore/scripts/run-tests.test.cjs packages/firestore/package.json
+          yarn prettier --ignore-path /dev/null --check packages/firestore/scripts/run-tests.ts packages/firestore/scripts/run-tests.test.cjs packages/firestore/scripts/run-tests.fixture.cjs packages/firestore/package.json
           yarn --cwd packages/firestore tsc -moduleResolution node --module commonjs scripts/run-tests.ts
           yarn --cwd packages/firestore terser scripts/run-tests.js -o scripts/run-tests.js
           git diff --exit-code -- packages/firestore/scripts/run-tests.js
